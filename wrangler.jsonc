@@ -2,5 +2,15 @@
   "name": "tcc-wetland-measuring",
   "compatibility_date": "2026-11-29",
   "main": "index.jsx",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true
+  // the below is for final deployment
+  //  "workers_dev": false,
+  //  "preview_urls": false,
+  //  "routes": [
+  //    {
+  //      "pattern": "wetlandApi.ryanbulcraig.com",
+  //      "custom_domain": true
+  //    },
 }
