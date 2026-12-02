@@ -2,20 +2,24 @@
   "name": "tcc-wetland-measuring",
   "version": "1.0.0",
   "description": "",
-  "main": "index.jsx",
+  "main": "index.js",
   "scripts": {
+    "dev": "node index.js | pino-pretty -i pid,hostname -t SYS:standard",
     "deploy": "wrangler deploy",
-    "dev": "wrangler dev"
+    "wrangler-dev": "wrangler dev"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.168.0",
+    "pino-pretty": "^13.2.0"
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0"
   },
   "type": "module"
 }
