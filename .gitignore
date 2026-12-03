@@ -2,4 +2,11 @@
 /.idea/
 /.wrangler/
 /.env
+/firmware/hub-firmware/esp32-firmware/src/secrets.h
 /pnpm-lock.yaml
+/firmware/hub-firmware/esp32-firmware/program.ino
+/firmware/hub-firmware/esp32-firmware/src/test_module.cpp
+/firmware/hub-firmware/esp32-firmware/src/test_module.h
+/firmware/hub-firmware/esp32-firmware/src/template.h
+/firmware/hub-firmware/esp32-firmware/src/template_module.cpp
+/firmware/hub-firmware/esp32-firmware/src/template_module.h

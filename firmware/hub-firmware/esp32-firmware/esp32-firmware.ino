@@ -3,6 +3,11 @@
 #include <Adafruit_AHTX0.h>
 #include <Adafruit_BMP280.h>
 #include <hp_BH1750.h>
+#include "src/uplink.h"
+#include "src/leaflink.h"
+#include "src/sensors.h"
+#include "src/rtc.h"
+// quotes = file in this sketch folder, angle brackets = installed library
 // make sure these libraries are installed before doing anything aye
 
 Adafruit_AHTX0 aht;      //AHT20 humidity + temperature, address 0x38
@@ -35,6 +40,10 @@ void setup() {
 
     Serial.println("AHT20 and BMP280 found");
 
+    // connect to uplink to check connection
+    uplinkBegin();
+
+
     unsigned long endTime = micros();
     unsigned long duration = endTime - startTime;
     Serial.print("Setup done in (us): ");
@@ -42,21 +51,20 @@ void setup() {
 }
 
 void loop() {
+    Serial.print("Uplink status: ");
+    Serial.println( (uplinkConnected() == true)? "connected" : "disconnected" );
     sensors_event_t humidity, temp;
-    aht.getEvent(&humidity, &temp);            //read humidity and temperature
-
+    aht.getEvent(&humidity, &temp);
     Serial.print(humidity.relative_humidity);
     Serial.println(" humidity");
     Serial.print(temp.temperature);
     Serial.println(" Temperature");
-    Serial.print(bmp.readPressure()  / 100.0);  //Pa -> hPa
+    Serial.print(bmp.readPressure()  / 100.0);
     Serial.println(" Pressure");
-
-    BH1750.start();   //starts a measurement
-    float lux = BH1750.getLux();  //  waits until a conversion finished
+    BH1750.start();
+    float lux = BH1750.getLux();
     Serial.print(lux);
     Serial.println(" lux");
     Serial.println("--------------");
-
     delay(2000);
 }
