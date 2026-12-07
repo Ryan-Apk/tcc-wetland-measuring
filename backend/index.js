@@ -1,44 +1,31 @@
 import express from 'express';
 import cors from 'cors';
 import {logger} from './tools/logger.js';
-import pinoHttp from 'pino-http';
 import crypto from 'node:crypto';
 
 const app = express();
 export const PORT = process.env.PORT || 3001;
 
-// Pino logger first, so req.log exists for every later middleware (incl. body-parse errors)
-app.use(
-    pinoHttp({
-        logger,
-        genReqId: (req, res) => {
-            const existingId = req.headers['x-request-id'];
-            if (existingId) return existingId;
-            const id = crypto.randomUUID();
-            res.setHeader('X-Request-Id', id);
-            return id;
-        },
-        customLogLevel: (req, res, err) => {
-            if (res.statusCode >= 500 || err) return 'error';
-            if (res.statusCode >= 400) return 'warn';
-            return 'info';
-        },
-        autoLogging: {
-            ignore: (req) => req.url === '/health' || req.url === '/ready',
-        },
-        serializers: {
-            req: (req) => ({
-                id: req.id,
-                method: req.method,
-                url: req.url,
-                remoteAddress: req.remoteAddress,
-            }),
-            res: (res) => ({
-                statusCode: res.statusCode,
-            }),
-        },
-    })
-);
+// Request logger first, so req.log exists for every later middleware (incl. body-parse errors)
+app.use((req, res, next) => {
+    req.id = req.headers['x-request-id'];
+    if (!req.id) {
+        req.id = crypto.randomUUID();
+        res.setHeader('X-Request-Id', req.id);
+    }
+    req.log = logger.child({reqId: req.id});
+    const start = Date.now();
+    res.on('finish', () => {
+        if (req.url === '/health' || req.url === '/ready') return;
+        const level = res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info';
+        req.log[level]({
+            req: {method: req.method, url: req.url, remoteAddress: req.ip},
+            res: {statusCode: res.statusCode},
+            responseTime: Date.now() - start,
+        }, 'request completed');
+    });
+    next();
+});
 
 // Middleware
 app.use(cors());
