@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node index.js | pino-pretty -i pid,hostname -t SYS:standard",
+    "dev": "node index.js",
+    "test": "node --test",
     "deploy": "wrangler deploy",
     "wrangler-dev": "wrangler dev"
   },
@@ -12,14 +13,11 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "wrangler": "^4.168.0",
-    "pino-pretty": "^13.2.0"
+    "wrangler": "^4.168.0"
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.3.0",
-    "pino": "^10.4.0",
-    "pino-http": "^11.0.0"
+    "express": "^5.3.0"
   },
   "type": "module"
 }

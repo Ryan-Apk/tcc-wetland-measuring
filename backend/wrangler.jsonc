@@ -3,6 +3,8 @@
   "compatibility_date": "2026-11-29",
   "main": "worker.js",
   "compatibility_flags": ["nodejs_compat"],
+  // Sends console.* output to Workers Logs (dashboard: Worker > Observability)
+  "observability": {"enabled": true},
   "workers_dev": true,
   "preview_urls": true
   // the below is for final deployment
