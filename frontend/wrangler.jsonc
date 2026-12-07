@@ -1,0 +1,11 @@
+{
+  "name": "tcc-wetland-measuring-frontend",
+  "compatibility_date": "2026-11-29",
+  // Static-assets-only Worker: no script needed until the frontend has server logic.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
