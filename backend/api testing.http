@@ -1,0 +1,27 @@
+### GET request that should error
+GET http://127.0.0.1:8787/v1/ingest
+
+### POST to dump data
+POST http://127.0.0.1:8787/v1/ingest
+Content-Type: application/json
+
+{
+  "parentDevId": "gateway-001",
+  "sentAt": 1796684720,
+  "reads": [
+    { "readAt": 1796684412, "temp": 27.5, "hum": 50, "pres": 1070, "lux": 169 },
+    { "readAt": 1796684712, "temp": 27.6, "hum": 51, "pres": 1070, "lux": 172 }
+  ],
+  "leafReads": [
+    {
+      "devId": "999e",
+      "reads": [
+        { "readAt": 1796684412, "temp": 27.65 },
+        { "readAt": 1796684712, "temp": 27.80 }
+      ]
+    }
+  ]
+}
+
+### GET request that returns the last 10 readings
+GET http://127.0.0.1:8787/v1/readings

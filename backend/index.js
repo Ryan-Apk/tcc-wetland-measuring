@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import {logger} from './tools/logger.js';
 import crypto from 'node:crypto';
+import v1Router from "./v1Api.jsx"
 
 const app = express();
 export const PORT = process.env.PORT || 3001;
@@ -31,10 +32,13 @@ app.use((req, res, next) => {
 app.use(cors());
 app.use(express.json());
 
+// all v1 api routes, includes ingest and dashboard statistics
+app.use('/v1', v1Router);
+
 // Basic GET route
-app.get('/v1/api/', (req, res) => {
+app.get('/health', (req, res) => {
     req.log.info({test: 'hello world'}, 'created successfully');
-    res.send("Hello World!");
+    res.send("Hello!");
 });
 
 // Must stay below the routes: Express only reaches error middleware registered after the thrower.
