@@ -1,7 +1,7 @@
 {
   "name": "tcc-wetland-measuring",
   "compatibility_date": "2026-11-29",
-  "main": "index.jsx",
+  "main": "worker.js",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": true

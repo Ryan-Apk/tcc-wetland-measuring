@@ -1,0 +1,6 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Build and flash" type="ARDUINO_RUN" factoryName="ARDUINO_RUN_FACTORY">
+    <options mode="BUILD_FLASH_MONITOR" buildTarget="esp32:esp32:XIAO_ESP32S3" additionalArgs="" cleanFirst="false" verbose="true" port="COM9" baudRate="115200" subprojectPath="" sketchFolder="" programmer="" />
+    <method v="2" />
+  </configuration>
+</component>
