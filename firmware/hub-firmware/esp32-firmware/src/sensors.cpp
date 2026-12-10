@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "debug_log.h"
 #include <math.h>
 #include "sensors.h"
 
@@ -6,7 +7,7 @@
 // esp32-firmware.ino into statics here so the sketch never touches a driver.
 
 bool sensorsBegin() {
-    Serial.println("sensors: begin (stub)");
+    LOG.println("sensors: begin (stub)");
     return true;
 }
 

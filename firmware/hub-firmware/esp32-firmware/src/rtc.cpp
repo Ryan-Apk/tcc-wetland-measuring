@@ -1,11 +1,12 @@
 #include <Arduino.h>
+#include "debug_log.h"
 #include "rtc.h"
 
 // shortcut: stubs only. Back this with a DS3231 on the existing I2C bus;
 // sync from NTP via comms when the network is up, then trust the chip offline.
 
 bool rtcBegin() {
-    Serial.println("rtc: begin (stub)");
+    LOG.println("rtc: begin (stub)");
     return true;
 }
 

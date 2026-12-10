@@ -6,7 +6,12 @@
   // Sends console.* output to Workers Logs (dashboard: Worker > Observability)
   "observability": {"enabled": true},
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // for opening the port on my own laptop:
+  "dev": {
+    "ip": "0.0.0.0",
+    "port": 8787
+  }
   // the below is for final deployment
   //  "workers_dev": false,
   //  "preview_urls": false,

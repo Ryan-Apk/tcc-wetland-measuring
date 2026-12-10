@@ -40,29 +40,29 @@ This is an example payload that the hub device sends to the server.
   "parentDevId": "gateway-001",
   "sentAt": 1796684720,
   "reads": [
-    { "readAt": 1796684412, "temp": 27.5, "hum": 50, "pres": 1070, "lux": 169 },
-    { "readAt": 1796684712, "temp": 27.6, "hum": 51, "pres": 1070, "lux": 172 }
+    { "readAt": 1796684412, "aTemp": 27.5, "hum": 50, "pres": 1070, "lux": 169 },
+    { "readAt": 1796684712, "aTemp": 27.6, "hum": 51, "pres": 1070, "lux": 172 }
   ],
   "leafReads": [
     {
       "devId": "999e",
       "reads": [
-        { "readAt": 1796684412, "temp": 27.65 },
-        { "readAt": 1796684712, "temp": 27.80 }
+        { "readAt": 1796684412, "wTemp": 27.65 },
+        { "readAt": 1796684712, "wTemp": 27.80 }
       ]
     },
     {
       "devId": "100a",
       "reads": [
-        { "readAt": 1796684415, "temp": 22.10 },
-        { "readAt": 1796684715, "temp": 22.15 }
+        { "readAt": 1796684415, "wTemp": 22.10 },
+        { "readAt": 1796684715, "wTemp": 22.15 }
       ]
     },
     {
       "devId": "402b",
       "reads": [
-        { "readAt": 1796684418, "temp": 19.45 },
-        { "readAt": 1796684718, "temp": 19.30 }
+        { "readAt": 1796684418, "wTemp": 19.45 },
+        { "readAt": 1796684718, "wTemp": 19.30 }
       ]
     }
   ]

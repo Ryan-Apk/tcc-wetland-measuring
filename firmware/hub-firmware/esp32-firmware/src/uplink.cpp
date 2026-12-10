@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "debug_log.h"
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -14,17 +15,18 @@ static const unsigned long UPLINK_CONNECT_TIMEOUT_MS = 20000;
 
 // TODO make this connect via cell module to the cell network
 bool uplinkBegin() {
-    Serial.println();
-    Serial.println("******************************************************");
-    Serial.print("Connecting to ");
-    Serial.println(ssid);
+    LOG.println();
+    LOG.println("******************************************************");
+    LOG.print("Connecting to ");
+    LOG.println(ssid);
 
     WiFi.mode(WIFI_STA);
     WiFi.disconnect();
+
     // the below is for debugging, it prints all the wifi networks nearby
     // int n = WiFi.scanNetworks();
     // for (int i = 0; i < n; i++) {
-    //     Serial.printf("%-24s ch%-3d %4d dBm  enc=%d\n",
+    //     LOG.printf("%-24s ch%-3d %4d dBm  enc=%d\n",
     //         WiFi.SSID(i).c_str(), WiFi.channel(i), WiFi.RSSI(i), WiFi.encryptionType(i));
     // }
 
@@ -35,20 +37,20 @@ bool uplinkBegin() {
     unsigned long start = millis();
     while (WiFi.status() != WL_CONNECTED) {
         if (millis() - start > UPLINK_CONNECT_TIMEOUT_MS) {
-            Serial.print("\nWiFi failed, status=");
-            Serial.println(WiFi.status());   // 1=no SSID found, 4=connect failed, 6=disconnected
+            LOG.print("\nWiFi failed, status=");
+            LOG.println(WiFi.status());   // 1=no SSID found, 4=connect failed, 6=disconnected
             return false;
         }
         delay(500);
-        Serial.print(".");
+        LOG.print(".");
     }
 
-    Serial.println("");
-    Serial.println("WiFi connected");
-    Serial.print("IP address: ");
-    Serial.println(WiFi.localIP());
-    Serial.print("my MAC: ");
-    Serial.println(WiFi.macAddress());
+    LOG.println("");
+    LOG.println("WiFi connected");
+    LOG.print("IP address: ");
+    LOG.println(WiFi.localIP());
+    LOG.print("my MAC: ");
+    LOG.println(WiFi.macAddress());
     return true;
 }
 
@@ -61,10 +63,10 @@ int uplinkSend(const JsonDocument& payload, const char* endpoint) {
     String jsonPayload;
     serializeJson(payload, jsonPayload);   // writes into the String, returns a byte count
 
-    Serial.print("[uplink] sending: ");
-    Serial.print(jsonPayload);
-    Serial.print(" to ");
-    Serial.println(endpoint);
+    LOG.print("[uplink] sending: ");
+    LOG.print(jsonPayload);
+    LOG.print(" to ");
+    LOG.println(endpoint);
 
     // shortcut: setInsecure() skips TLS certificate checks, so this traffic can
     // be intercepted. Before any real deployment, pin the CA cert with
@@ -79,12 +81,12 @@ int uplinkSend(const JsonDocument& payload, const char* endpoint) {
     int httpResponseCode = http.POST(jsonPayload);
 
     if (httpResponseCode > 0) {
-        Serial.print("[uplink] HTTP Response code: ");
-        Serial.println(httpResponseCode);
-        Serial.println(http.getString());
+        LOG.print("[uplink] HTTP Response code: ");
+        LOG.println(httpResponseCode);
+        LOG.println(http.getString());
     } else {
-        Serial.print("[uplink] Error code: ");
-        Serial.println(httpResponseCode);
+        LOG.print("[uplink] Error code: ");
+        LOG.println(httpResponseCode);
     }
 
     http.end(); // Free resources
